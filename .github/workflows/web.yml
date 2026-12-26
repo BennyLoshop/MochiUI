@@ -2,19 +2,6 @@ name: Web
 
 # 网页版示例，只在相关目录变动时跑。main 上构建成功后更新 GitHub Pages
 on:
-  push:
-    branches: ["**"]
-    paths:
-      - ".github/workflows/web.yml"
-      - "web/**"
-      - "example-web/**"
-      - "native-win/mochi-compose/src/commonMain/**"
-      - "example/src/commonMain/**"
-      - "example-desktop/src/main/**"
-      - "mochi-*/src/commonMain/**"
-      - "mochi-*/src/desktopMain/**"
-      - "gradle/**"
-      - "settings.gradle.kts"
   workflow_dispatch:
 
 concurrency:
@@ -55,7 +42,7 @@ jobs:
           python3 web/scripts/build_skiko_web.py
 
       - name: Build site
-        run: ./gradlew --no-daemon --continue -Pmochi.web -Dorg.gradle.jvmargs=-Xmx6g -Pkotlin.daemon.jvmargs=-Xmx6g :example-web:wasmJsBrowserDistribution
+        run: ./gradlew --no-daemon --continue -Pmochi.web=true -Dorg.gradle.jvmargs=-Xmx6g -Pkotlin.daemon.jvmargs=-Xmx6g :example-web:wasmJsBrowserDistribution
 
       - name: Report size
         run: |

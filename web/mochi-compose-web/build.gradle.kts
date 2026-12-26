@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.maven.publish)
 }
 
 /**
@@ -134,4 +135,10 @@ kotlin {
 
 composeCompiler {
     stabilityConfigurationFiles.add(rootProject.layout.projectDirectory.file("gradle/compose-stability.conf"))
+}
+
+// 发布 sources jar 时会收集 wasmJsMain 的源码目录；这些目录由上面的 Sync 任务在构建期生成，
+// 必须显式声明依赖，否则 Gradle 9 会把 sourcesJar 读取生成目录判定为隐式任务依赖。
+tasks.named("wasmJsSourcesJar") {
+    dependsOn(syncLibraryCommon, syncLibrarySkia, syncCompat, syncThirdParty, ":mochi-compose:desktopCapsule")
 }

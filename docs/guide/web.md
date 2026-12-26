@@ -33,10 +33,10 @@ The first visit downloads about 10 MB. The browser caches it afterwards.
 
 ## Build from source
 
-You need JDK 21. The web modules are left out of the build unless you pass `-Pmochi.web`.
+You need JDK 21. The web modules are left out of the build unless you pass `-Pmochi.web=true`.
 
 ```bash
-./gradlew -Pmochi.web :example-web:wasmJsBrowserDistribution
+./gradlew -Pmochi.web=true :example-web:wasmJsBrowserDistribution
 ```
 
 The site is written to `example-web/build/dist/wasmJs/productionExecutable/` and works on any static host. Opening `index.html` from disk does not work. Start a local web server to view it:
@@ -59,7 +59,7 @@ The Web workflow on GitHub already includes this step, and publishes the site af
 
 | Path | Contents |
 | --- | --- |
-| `web/mochi-compose` | Compiles the shared Mochi sources and adds the browser parts |
+| `web/mochi-compose-web` | Compiles the shared Mochi sources and adds the browser parts |
 | `web/scripts` | Builds the corrected Skia runtime |
 | `example-web` | Page entry point; pages come from `example` |
 

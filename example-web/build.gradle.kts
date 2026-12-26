@@ -96,7 +96,7 @@ kotlin {
             kotlin.srcDir(layout.buildDirectory.dir("shared/version"))
             resources.srcDir(layout.buildDirectory.dir("app"))
             dependencies {
-                implementation(project(":web:mochi-compose"))
+                implementation(project(":web:mochi-compose-web"))
                 implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
                 implementation("org.jetbrains.androidx.navigationevent:navigationevent-compose:1.1.0")
                 implementation("org.jetbrains.compose.ui:ui-backhandler:${libs.versions.composeMultiplatform.get()}")

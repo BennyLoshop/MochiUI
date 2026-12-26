@@ -104,6 +104,30 @@ subprojects {
     }
 }
 
+// Loshop 内部库统一发到本仓库的 GitHub Packages Maven registry。
+// 开发机通过 githubPackagesUser / githubPackagesToken 或 GITHUB_ACTOR / GITHUB_TOKEN 提供凭据，
+// 不要把 token 写进仓库文件。发布时至少要包含 write:packages。
+val githubPackagesUser = providers.gradleProperty("githubPackagesUser")
+    .orElse(providers.environmentVariable("GITHUB_ACTOR"))
+    .orElse("BennyLoshop")
+val githubPackagesToken = providers.gradleProperty("githubPackagesToken")
+    .orElse(providers.environmentVariable("GITHUB_TOKEN"))
+
+subprojects {
+    plugins.withId("maven-publish") {
+        extensions.configure<org.gradle.api.publish.PublishingExtension> {
+            repositories.maven {
+                name = "GitHubPackages"
+                url = uri("https://maven.pkg.github.com/BennyLoshop/MochiUI")
+                credentials {
+                    username = githubPackagesUser.orNull
+                    password = githubPackagesToken.orNull
+                }
+            }
+        }
+    }
+}
+
 // 各库的 api 目录保存公开签名，KMP 按目标分目录。apiCheck 与编译产物比对，
 // 改了公开 API 会失败。确认是有意的改动就跑 ./gradlew apiDump，把 .api 的 diff 和代码一起提交
 apiValidation {

@@ -2,24 +2,6 @@ name: Windows native
 
 # 链接一次要十几到几十分钟，只在相关目录变动时跑；推 tag 时出正式包并附到 Release
 on:
-  push:
-    branches: ["**"]
-    tags: ["v*"]
-    paths:
-      - ".github/workflows/native-windows.yml"
-      - "native-win/**"
-      - "example-native/**"
-      - "example-desktop/src/main/**"
-      - "example/src/commonMain/**"
-      - "mochi-*/src/commonMain/**"
-      - "mochi-*/src/desktopMain/**"
-      - "gradle/**"
-      - "settings.gradle.kts"
-  pull_request:
-    paths:
-      - ".github/workflows/native-windows.yml"
-      - "native-win/**"
-      - "example-native/**"
   workflow_dispatch:
 
 concurrency:

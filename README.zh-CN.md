@@ -1,3 +1,5 @@
+> **Loshop 内部 fork：** 本仓库面向内部三端发布，坐标、GitHub Packages 和 Web 替换约定见 [INTERNAL.md](INTERNAL.md)。上游的 Maven Central 说明仅作参考。
+
 <p align="center">
   <img src="docs/assets/mochi-cover.svg" width="100%" alt="Mochi Compose">
 </p>

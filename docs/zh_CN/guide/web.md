@@ -33,10 +33,10 @@
 
 ## 从源码构建
 
-需要 JDK 21。网页模块默认不参与构建，加上 `-Pmochi.web` 才启用。
+需要 JDK 21。网页模块默认不参与构建，加上 `-Pmochi.web=true` 才启用。
 
 ```bash
-./gradlew -Pmochi.web :example-web:wasmJsBrowserDistribution
+./gradlew -Pmochi.web=true :example-web:wasmJsBrowserDistribution
 ```
 
 成品在 `example-web/build/dist/wasmJs/productionExecutable/`，上传到任意静态网站即可。直接双击 `index.html` 打不开，本地查看时先启动一个网页服务：
@@ -59,7 +59,7 @@ GitHub 上的 Web 工作流已经包含这一步，`main` 有相关改动时会�
 
 | 路径 | 内容 |
 | --- | --- |
-| `web/mochi-compose` | 编译 Mochi 公共源码，补上浏览器部分 |
+| `web/mochi-compose-web` | 编译 Mochi 公共源码，补上浏览器部分 |
 | `web/scripts` | 编译修正过的 Skia 运行库 |
 | `example-web` | 网页入口，页面取自 `example` |
 
